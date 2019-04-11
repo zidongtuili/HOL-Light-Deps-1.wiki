@@ -1,6 +1,6 @@
 ## Install nix
 Decompress and copy my package:
-   1. The directory nix-1.10-x86_64-linux to ~/opt/nix-mnt/
+   1. The directory nix-1.10-x86_64-linux to ~/opt/nix-mnt/ (or anywhere, just change the address in nix.she below)
    2. The others to ~/
 
 ## Get dependency tracking
