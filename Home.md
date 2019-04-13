@@ -1,3 +1,6 @@
+## Abstract
+In order to run depenency tracking, nix-shell is requried. I think the old version is more suitable. The key point to run it is to create the ".nix-channels" file loaded by nix-shell (in home directory by default) to indicate the (old) version of nixpkgs.
+
 ## Install nix
 In this section, we will install the nix-shell, which is required by the dependency tracker
 
