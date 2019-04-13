@@ -10,10 +10,22 @@
 1. Create a directory: e.g. `mkdir .nix`
 2. `proot -b <path to the created dir>/.nix:/nix`
 3. `sh <nix installation pack directory>/install`
-### Use my pre downloaded package
+
+### Remark
+
+Don't forget to run `. <home path, e.g. $HOME or ~ >/.nix-profile/etc/profile.d/nix.sh` as advised by nix-shell installation.
+
+### Use my pre downloaded package (If the official pack doesn't work)
 Decompress and copy my package:
    1. The directory nix-1.10-x86_64-linux to ~/opt/nix-mnt/ (or anywhere, just change the address in nix.she below)
    2. The others to ~/
+
+1. Install proot
+2. Put the code below to a bash(\eg nix.sh) file.
+   ```
+   proot -b ~/opt/nix-mnt/nix-1.10-x86_64-linux/:/nix bash --rcfile ~/.nix-profile/etc/profile.d/nix.sh
+   ```
+3. run nix.sh
 
 ## Get dependency tracking
 git clone this rep or the identical:
@@ -28,14 +40,6 @@ Use the old version below or skip and use the latest version
 2. See [this issue](https://github.com/Chattered/HOL-Light-Deps/issues/1): change the hol-light version according to the issue i.e.
 change `rev = "toploop_hook"; ` to `rev = "5fe9e6f2dae917cdde0b79ea26f259343d1b0d8d"; `
 
-## Run nix 
-
-1. Install proot
-2. Put the code below to a bash(\eg nix.sh) file.
-   ```
-   proot -b ~/opt/nix-mnt/nix-1.10-x86_64-linux/:/nix bash --rcfile ~/.nix-profile/etc/profile.d/nix.sh
-   ```
-3. run nix.sh
 
 ## Run dependency tracking
 (in the nix environment mentioned above)
