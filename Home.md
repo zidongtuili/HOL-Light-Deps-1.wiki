@@ -1,11 +1,14 @@
 ## Install nix
+In this section, we will install the nix-shell, which is required by the dependency tracker
+
 ### Use the official package (recommended if it works)
-1. Download the corresponding version from [here](https://nixos.org/releases/nix/nix-1.10/) The [linux version](https://nixos.org/releases/nix/nix-1.10/nix-1.10-x86_64-linux.tar.bz2) is working for me
-2. Create ".nix-channels"(no quotation marks) in the home directory i.e. $HOME/ or ~/ with the following contents (maybe an older version also works)
+We are using the old version of nix-shell, since it already supports the latest version of the dependency tracker (and I couldn't make nix 2.1 work).
+1. Download the corresponding (old) version from [here](https://nixos.org/releases/nix/nix-1.10/) The [linux version](https://nixos.org/releases/nix/nix-1.10/nix-1.10-x86_64-linux.tar.bz2) is working for me
+2. Create ".nix-channels"(no quotation marks) in the home directory i.e. $HOME/ or ~/ with the following contents. The home directory may various on different systems (e.g. mac os). The point of this step is to choose the old version of nixpkgs (maybe an older version also works), which is the key point to use this old version of nix-shell. 
    ```
    https://releases.nixos.org/nixpkgs/nixpkgs-17.03pre96825.497e6d2 nixpkgs
    ```
-3. Install nix with (`sh <nix installation pack directory>/install`) by default (maybe root required) or use proot:
+3. Install nix with (`sh <nix installation pack directory>/install`), which is the default commond according to [manual](https://nixos.org/nixos/manual/index.html#sec-installing-from-other-distro) (maybe required root privilege for this old version of nix-shell) or use proot:
 #### Install with proot:
 1. Create a directory: e.g. `mkdir .nix`
 2. `proot -b <path to the created dir>/.nix:/nix`
@@ -16,7 +19,9 @@
 Don't forget to run `. <home path, e.g. $HOME or ~ >/.nix-profile/etc/profile.d/nix.sh` as advised by nix-shell installation.
 
 ### Use my pre downloaded package (If the official pack doesn't work)
-Decompress and copy my package:
+In this section, an alternative method is introduced, with the package copied from my dice machine:
+
+1. Decompress and copy my package:
    1. The directory nix-1.10-x86_64-linux to ~/opt/nix-mnt/ (or anywhere, just change the address in nix.she below)
    2. The others to ~/
 
@@ -28,6 +33,9 @@ Decompress and copy my package:
 3. run nix.sh
 
 ## Get dependency tracking
+
+There are two versions of dependency tracking that actually tested by myself. The new (latest) version has more features e.g. Don't serialise out term trees, nor proofs (faster, and require less disk storage), and maybe more stable. However, I remeber that its tracking has some problems. So I also recommend the old version (maybe both can be tried for a comparison).
+
 git clone this rep or the identical:
 https://github.com/Chattered/HOL-Light-Deps
 
@@ -44,4 +52,4 @@ change `rev = "toploop_hook"; ` to `rev = "5fe9e6f2dae917cdde0b79ea26f259343d1b0
 ## Run dependency tracking
 (in the nix environment mentioned above)
 
-Follow the [quitck start](https://github.com/Chattered/HOL-Light-Deps/blob/0cc4f19dd34f52ef4f354f861206dad361640458/README.md#quickstart)
+Follow the [quitck start](https://github.com/Chattered/HOL-Light-Deps/blob/master/README.md)
