@@ -56,3 +56,7 @@ change `rev = "toploop_hook"; ` to `rev = "5fe9e6f2dae917cdde0b79ea26f259343d1b0
 (in the nix environment mentioned above)
 
 Follow the [quitck start](https://github.com/Chattered/HOL-Light-Deps/blob/master/README.md)
+
+## Have error when loading proof script
+
+Please read [this](https://github.com/zidongtuili/HOL-Light-Deps-1/wiki/How-to-modify-the-proof-script-for-dependency-tracking)
