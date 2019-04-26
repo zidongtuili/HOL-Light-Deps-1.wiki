@@ -63,6 +63,7 @@ Follow the [quitck start](https://github.com/Chattered/HOL-Light-Deps/blob/maste
 Please read [this](https://github.com/zidongtuili/HOL-Light-Deps-1/wiki/How-to-modify-the-proof-script-for-dependency-tracking)
 ### Robust way of using the json file
 1. The tracked theorems (an entry at the top level) is a list of dictionaries, where each has an individual 'tracking_id', which should be more reliable than the index of the theorem in the list. i.e. `t[i]['tracking_id']` may not be i, assume t is the list of tracked theorems.
+2. This track is more through in terms of splitting conjunctions. e.g. `! n. n+0=n /\ 0+n=n` is also split, although it's not strictly a conjunction.
 
 ### If the theorem is renamed 
 
