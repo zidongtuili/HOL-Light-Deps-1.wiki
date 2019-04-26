@@ -57,6 +57,13 @@ change `rev = "toploop_hook"; ` to `rev = "5fe9e6f2dae917cdde0b79ea26f259343d1b0
 
 Follow the [quitck start](https://github.com/Chattered/HOL-Light-Deps/blob/master/README.md)
 
-## Have error when loading proof script
+## Remark
+### Have error when loading proof script
 
 Please read [this](https://github.com/zidongtuili/HOL-Light-Deps-1/wiki/How-to-modify-the-proof-script-for-dependency-tracking)
+### Robust way of using the json file
+1. The tracked theorems (an entry at the top level) is a list of dictionaries, where each has an individual 'tracking_id', which should be more reliable than the index of the theorem in the list. i.e. t[i]['tracking_id'] may not be i, assume t is the list of tracked theorems.
+
+### If the theorem is renamed 
+
+There are a few theorems renamed in HOL Light core library (inevitable because you have to load the core library) see [here](https://github.com/zidongtuili/Ocaml_hh/wiki/Update-(2-Feb-~-2017)#3-feb). The rest are mainly from [analysis.ml](https://github.com/jrh13/hol-light/blob/master/Library/analysis.ml), which I have renamed the theorems. It's somehow confusing because you also need to fix the "simple_rose" stuff, so there are four versions of this file. I'll upload if you want it
