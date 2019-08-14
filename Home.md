@@ -6,7 +6,7 @@ In this section, we will install the nix-shell, which is required by the depende
 
 ### Use the official package (recommended if it works)
 We are using the old version of nix-shell, since it already supports the latest version of the dependency tracker (and I couldn't make nix 2.1 work).
-1. Download the corresponding (old) version from [here](https://nixos.org/releases/nix/nix-1.10/) The [linux version](https://nixos.org/releases/nix/nix-1.10/nix-1.10-x86_64-linux.tar.bz2) is working for me
+1. Download the corresponding (old) version from [here](https://nixos.org/releases/nix/nix-1.10/) The [linux version](https://nixos.org/releases/nix/nix-1.10/nix-1.10-x86_64-linux.tar.bz2) is working for me, and extract.
 2. Create ".nix-channels"(no quotation marks) in the home directory i.e. $HOME/ or ~/ with the following contents. The home directory may various on different systems (e.g. mac os). The point of this step is to choose the old version of nixpkgs (maybe an older version also works), which is the key point to use this old version of nix-shell. 
    ```
    https://releases.nixos.org/nixpkgs/nixpkgs-17.03pre96825.497e6d2 nixpkgs
