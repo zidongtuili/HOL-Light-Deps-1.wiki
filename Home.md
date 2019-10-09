@@ -48,7 +48,7 @@ Use the old version below or skip and use the latest version
    ```
    git checkout b8eade5
    ```
-2. See [this issue](https://github.com/Chattered/HOL-Light-Deps/issues/1): change the hol-light version according to the issue i.e.
+2. See [this issue](https://github.com/Chattered/HOL-Light-Deps/issues/1): change the ocaml version according to the issue i.e.
 change `rev = "toploop_hook"; ` to `rev = "5fe9e6f2dae917cdde0b79ea26f259343d1b0d8d"; `
 
 Update: This might have been solved, there's a [pin version](https://github.com/Chattered/HOL-Light-Deps/commit/d3c935bff82765280e17f3cd88f028edcc56a7a1)
