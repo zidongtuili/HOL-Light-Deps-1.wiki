@@ -26,11 +26,3 @@ Library/analysis.ml|hollight/analysis.ml|For loading poly.ml and Jordan Curve Th
 Just in case you need this, the HOL Light version I'm using is `6573d7767dd769890ff21f17050a4fd6c92d207c  Sun Nov 27 2016`. 
 
 Since you don't want to overwrite the version in HOL Light for daily use. These files can be left in this directory (hollight) or softlinked here. I've uploaded the whole directory for these libraries, but not all files are changed and some are for setting paths. A diff command can easily find out the changes. I think simply linked all the libraries to hollight will work (i.e. link Jordan_track, IsabelleLight_tracking, and tools_tracking to Jordan, IsabelleLight, and tools). Except that the address may need to be changed for `analysis.ml`. `analysis.ml` is also required by `poly.ml`, so although `poly.ml` requires no change for the goalstate type, we need to change its first line and load the modified `analysis.ml` (or we load `analysis.ml` first and comment the file loading in `poly.ml`. 
-
-### Example: how to load Jordan Curve
-
-It's not straight forward even for me how to use my modified file. Actually Library/analysis.ml is the first file used in Jordan curve theory. So you should:
-
-1. Follow the official step and run `ocaml -I findlib`
-2. Load the Library/analysis.ml: `loadt "Library/analysis.ml"` (suppose you use soft link or something to make the file in the right position)
-3. Load Jordan curve theory. What I did was just remove the code that loads the original Library/analysis.ml ...
